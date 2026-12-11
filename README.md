@@ -56,3 +56,12 @@ Bruk Se i modell ved en egenskapsrad, Se alle i modell under antall avviksobjekt
 - Hold musehjulet inne + dra: panorer. Rull musehjulet: zoom mot pekeren. Høyre knapp eller Shift + venstre knapp er fortsatt alternativer for panorering.
 - Fjernet verktøybryterne Roter/Panorer, slik at venstre knapp ikke blir stående i feil modus. Blokkerer nettleserens automatiske rulling på midtknapp i 3D-vinduet.
 - Felles kamera og øvrige funksjoner beholdt. Ingen endring i IFC-motoren.
+
+
+## V0.18
+- Snudd vertikal rotasjon ved venstre museknapp + dra, slik at opp/ned føles riktig.
+- Samme musestyring brukes også i 3D-visningen som åpnes fra egenskapsavvik / «Se i modell».
+- Venstre museknapp + dra = roter
+- Musehjul inne + dra = panorer
+- Rull musehjulet = zoom
+- Klikk uten dra = velg objekt
