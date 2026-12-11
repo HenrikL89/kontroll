@@ -43,3 +43,10 @@ Test V0.12: faktiske skiltmodeller: mulig nytt objekt #185897, 41 egenskaper ute
 
 ## V0.15 – Se i modell fra fagkontroll
 Bruk Se i modell ved en egenskapsrad, Se alle i modell under antall avviksobjekter, eller Se i modell ved en objektrad. Ny revisjon åpnes i en egen avviksmodus, uavhengig av revisjonsfiltre. Påviste avvik er røde, resten grå. Velg Vis kun valgte objekter for isolering. Klikk objekter for egenskaper og avviksdetaljer. Tilbake til kontrollresultat bevarer resultatet. Krever støttet 3D-geometri. Betingede vurderinger inngår ikke i avviksmarkeringen.
+
+
+## V0.16 – Flater med åpninger i belysningsmodeller
+- IFCFACE med indre polygonløkker trianguleres ved plan dekomponering. Åpninger beholdes. Ved ombyttet ytre/indre løkke godtas største løkke som ytre bare dersom den omslutter de andre. Areal kontrolleres før flate godtas.
+- Trekantbudsjett økt til 3 millioner per modell (150 000 per objekt uendret). Store modeller krever mer grafikkminne. WebGL er nødvendig for full flatevisning av modeller med mer enn 100 000 synlige trekanter; programvarefallback er uendret.
+- Test DSS_fm_belysning.ifc: 215/215 objekter med flategeometri mot 40/215 i V0.15; 1 825 204 trekanter. Samme tre avvik i grunnkravene. Test av hull og ombyttet løkkemerking bestått. Skiltmodellene: 57/57 og 58/58 objekter med flater; objektdata og revisjonssammenligning uendret.
+- Full nettleser-/GPU-test ikke gjennomført. Ikke en komplett IFC-geometrimotor; øvrige ikke-støttede geometriuttrykk kan fortsatt gi trådfallback.
