@@ -1,4 +1,4 @@
-# E102 Kontrollportal – V0.12
+# E102 Kontrollportal – V0.13
 
 Publiser alle filene i rotmappen til GitHub Pages. Ingen npm eller byggesteg. Importer kravfil og IFC-filer lokalt i nettleseren; ikke legg prosjektdata i repositoryet.
 
@@ -27,3 +27,9 @@ Test V0.11: fem simulerte navigasjonsprøver og syntakskontroll bestått. Nettle
 - Omfatter egenskaper som dagens IFC-leser støtter, ikke alle mulige IFC-relasjoner eller mengdesett. Geometrikontroll, objektmatching og egenskapskrav uendret.
 
 Test V0.12: faktiske skiltmodeller: mulig nytt objekt #185897, 41 egenskaper uten NVDB. Kontroll av ensidig visning, sammenkoblede objekter med endringsmarkering, tomme verdier, 0/false og NVDB bestått. JavaScript-syntaks kontrollert. Lokal nettlesertest blokkert (ERR_BLOCKED_BY_ADMINISTRATOR).
+
+## V0.13 – IFC-flater i 3D
+- Standard: Flater. Velg Trådmodell i geometrimenyen hvis ønskelig. Flater bygges fra faktiske IFCFACE/IFCPOLYLOOP-fasetter, ikke fra ytterbokser. Enkel belysning, dybdetest og revisjonsfarger; uendrede objekter er fortsatt grå. Felles kamera, fullskjerm, sveip og filtre beholdt. Ikke IFC-materialfarger.
+- Støtter enkle plane polygonflater, også konkave. Objekter med hull, hulrom, ikke-støttede geometriuttrykk eller overskredet trekantbudsjett får trådfallback dersom tilgjengelig. Maks 1,2 millioner trekanter per modell, 150 000 per objekt. Antall med flater, kun tråd og uten visbar geometri rapporteres ved innlasting. Trådfallback kan ligge over flater. Geometrikontrollen og objektmatching er ikke endret.
+- WebGL brukes der tilgjengelig. Hvis utilgjengelig, brukes programvarevisning med omtrentlig dybdesortering for inntil 100 000 synlige trekanter per vindu, ellers trådmodell. Ingen eksterne biblioteker, ingen npm. Rotasjonspunkt treffes fortsatt med trådlinjer, ikke flateplukking.
+- Test: 57/57 gamle og 58/58 nye skiltobjekter med flater (52 248 / 51 972 trekanter); 55 sammenkoblede, 15 endret geometri, 13 endret plassering. Konkav og ikke-plan polygon testet. Programvarevisning testet i Chromium med syntetisk dybde/farge/filter. WebGL utilgjengelig i testmiljøet; full nettsidetest blokkert av nettleserpolicy. Store kabelmodeller ikke testet i denne versjonen. 
