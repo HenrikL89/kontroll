@@ -45,3 +45,10 @@ IFC STEP-leseren er en egen pilotparser, ikke en komplett IFC-standardimplementa
 - Klikk på objekt i revisjonslisten for før/etter-verdier, begge GlobalID-er, koblingsmetode og zoom. Revisjonsmetadata og identiske endringer på alle sammenkoblede objekter vises separat; tekniske egenskaper utenfor nummererte prosjektgrupper er tilgjengelige i detaljvisning og CSV. NVDB er fortsatt utelatt. Desimalkomma/punkt normaliseres for kjente mål/koordinater; fargeverdier med skilletegn normaliseres.
 - Alle filer behandles lokalt; ingen IFC-filer eller prosjektkrav medfølger i ZIP.
 - Testet i Node på de to skiltmodellene: 57 og 58 objekter, 55 sammenkoblede par, 28 med endret utstrekning, 14 ytterligere med objektspesifikke egenskapsendringer, 13 kun felles/tekniske endringer, 5 uavklarte objektforekomster/kandidater. Alle objekter har støttet trådgeometri. Nettlesertest ble blokkert av miljøet.
+
+## V0.6 – utvidet revisjonsvisning
+- Større 3D-område, delt visning, sveip med identisk kamera og enkeltvisning av hver revisjon.
+- Fullskjerm eller vindusdekkende visning dersom nettleseren ikke støtter Fullscreen API. Esc avslutter.
+- Dra skillelinjen, bruk piltastene på håndtaket eller skyveknappen. Zoom, panorering, tilpass og faste kameravinkler.
+- Filtre beholdes i fullskjerm. IFC-motoren og kontrollreglene er uendret fra V0.5. Fortsatt forenklet trådmodell.
+- V0.6: JavaScript-syntaks og HTML-ID-er kontrollert. Nettlesertesten ble blokkert av miljøets nettleserpolicy (ERR_BLOCKED_BY_ADMINISTRATOR); sveip og fullskjerm må derfor verifiseres på GitHub Pages.
