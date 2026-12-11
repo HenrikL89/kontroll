@@ -1,4 +1,4 @@
-# E102 Kontrollportal – V0.10
+# E102 Kontrollportal – V0.11
 
 Publiser alle filene i rotmappen til GitHub Pages. Ingen npm eller byggesteg. Importer kravfil og IFC-filer lokalt i nettleseren; ikke legg prosjektdata i repositoryet.
 
@@ -12,3 +12,11 @@ Publiser alle filene i rotmappen til GitHub Pages. Ingen npm eller byggesteg. Im
 - V0.9: fem automatiserte visningsprøver med simulert Canvas bestått (isolering, kontekst, ingen valgte kategorier, aktiv uendret-kategori og én modell). Full nettlesertest blokkert av miljøet.
 
 - V0.10: Uendret er en egen klikkbar kategori i lys nøytral grå (#b8b8b8). Øvrig kontekst vises i mørkere grå (#737373), nedtonet. Uendret er alltid synlig og markert aktiv i standard kontekstvisning, også ved bytte av fargefilter. Klikk på Uendret i kontekstvisning eller velg Kun valgte endringer for å isolere valgte kategorier. I isolert visning kan Uendret velges separat. Revisjonslisten filtreres som før. Betyr ingen påvist endring i utførte kontroller, ikke dokumentert identisk geometri. IFC-motor uendret.
+
+## V0.11 – Musestyring inspirert av Trimble Connect
+- Roter/Panorer styrer venstre museknapp. Hold musehjulet inne for rotasjon, høyre knapp eller Shift for panorering (høyreknapp er et eget portalvalg, ikke Trimble Connects Look Around).
+- Rotasjon rundt trådlinjen nær musepekeren når den kan treffes; ellers beholdes tidligere rotasjonspunkt. Treffer beregnes i projeksjon, med begrenset sampling for store modeller. Ikke full 3D-flateplukking.
+- Korrigert vertikal retning, roligere rotasjon og valgfri invertering av begge akser. Zoom mot musepekeren. Felles kamera for begge revisjoner.
+- IFC-kontrollmotor og fargefiltre er uendret.
+
+Test V0.11: fem simulerte navigasjonsprøver og syntakskontroll bestått. Nettleserens policy blokkerte lokal URL (ERR_BLOCKED_BY_ADMINISTRATOR), derfor ingen full visuell test.

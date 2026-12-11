@@ -14,3 +14,6 @@
 
 /* V0.9 – explicit visibility modes */
 .visibility-control{display:inline-flex;gap:3px;padding:3px;background:#e5edf6;border:1px solid #ccd9e7;border-radius:8px;flex-wrap:wrap}.visibility-control button{background:transparent;border:1px solid transparent;color:#38516c;min-height:34px}.visibility-control button[aria-pressed=true]{background:#0047bb;color:white;border-color:#0047bb;box-shadow:0 1px 3px #12345126}.visibility-help{font-size:12px;margin:0;color:#365674}.viewer-filters{row-gap:8px}
+
+/* V0.11 navigation */
+.view-pane canvas.drag-pan{cursor:move}.navigation-settings{font-size:12px;color:#425871}.navigation-settings summary{cursor:pointer;font-weight:600}.navigation-settings>div{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}.navigation-settings label{display:flex;gap:5px;align-items:center;margin:0;font-weight:400}.navigation-settings small{display:block}
