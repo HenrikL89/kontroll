@@ -65,3 +65,8 @@ Bruk Se i modell ved en egenskapsrad, Se alle i modell under antall avviksobjekt
 - Musehjul inne + dra = panorer
 - Rull musehjulet = zoom
 - Klikk uten dra = velg objekt
+
+## V0.19
+- Horisontal rotasjon er reversert sammenlignet med V0.18. Vertikal rotasjon fra V0.18 beholdes.
+- Felles musehåndtering for revisjonsvisning og «Se i modell». Panorering, zoom og objektvalg er uendret.
+- Oppdaterte versjonsparametere for nettleserens mellomlager.
