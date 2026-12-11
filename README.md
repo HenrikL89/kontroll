@@ -70,3 +70,9 @@ Bruk Se i modell ved en egenskapsrad, Se alle i modell under antall avviksobjekt
 - Horisontal rotasjon er reversert sammenlignet med V0.18. Vertikal rotasjon fra V0.18 beholdes.
 - Felles musehåndtering for revisjonsvisning og «Se i modell». Panorering, zoom og objektvalg er uendret.
 - Oppdaterte versjonsparametere for nettleserens mellomlager.
+
+
+## V0.20
+- Prosjekt og Prosjektnavn behandles som samme egenskapskrav i 0_Generell.
+- Verdi E18VK kontrolleres fortsatt; manglende, tomme eller ugyldige verdier gir avvik.
+- Samme alias brukes ved visning av kontrollert verdi per objekt. Andre kontrollregler og revisjonssammenligning er uendret.
