@@ -1,4 +1,4 @@
-# E102 Kontrollportal – V0.14
+# E102 Kontrollportal – V0.17
 
 Publiser alle filene i rotmappen til GitHub Pages. Ingen npm eller byggesteg. Importer kravfil og IFC-filer lokalt i nettleseren; ikke legg prosjektdata i repositoryet.
 
@@ -50,3 +50,9 @@ Bruk Se i modell ved en egenskapsrad, Se alle i modell under antall avviksobjekt
 - Trekantbudsjett økt til 3 millioner per modell (150 000 per objekt uendret). Store modeller krever mer grafikkminne. WebGL er nødvendig for full flatevisning av modeller med mer enn 100 000 synlige trekanter; programvarefallback er uendret.
 - Test DSS_fm_belysning.ifc: 215/215 objekter med flategeometri mot 40/215 i V0.15; 1 825 204 trekanter. Samme tre avvik i grunnkravene. Test av hull og ombyttet løkkemerking bestått. Skiltmodellene: 57/57 og 58/58 objekter med flater; objektdata og revisjonssammenligning uendret.
 - Full nettleser-/GPU-test ikke gjennomført. Ikke en komplett IFC-geometrimotor; øvrige ikke-støttede geometriuttrykk kan fortsatt gi trådfallback.
+
+## V0.17 – Fast musestyring
+- Venstre knapp + dra: roter. Kort venstreklikk: velg objekt.
+- Hold musehjulet inne + dra: panorer. Rull musehjulet: zoom mot pekeren. Høyre knapp eller Shift + venstre knapp er fortsatt alternativer for panorering.
+- Fjernet verktøybryterne Roter/Panorer, slik at venstre knapp ikke blir stående i feil modus. Blokkerer nettleserens automatiske rulling på midtknapp i 3D-vinduet.
+- Felles kamera og øvrige funksjoner beholdt. Ingen endring i IFC-motoren.
