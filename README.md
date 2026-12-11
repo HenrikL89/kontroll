@@ -1,6 +1,12 @@
-# E102 Fornebukrysset – Kontrollportal, pilot 0.2
+# E102 Fornebukrysset – Kontrollportal, pilot 0.3
 
 Statisk videreutvikling av den opprinnelige HTML-siden. Blå/hvit profil, kjent enkel IFC-import, navn på virksomhetene og kreditering er beholdt; eksternt lastede logoer er erstattet av tekst. Ingen npm, Node.js, eksterne biblioteker eller byggesteg er nødvendig for publisering.
+
+## Endringer i 0.3
+
+- Egenskapsnavn normaliseres med mellomrom, understrek og store/små bokstaver; gruppe og verdier beholder egne regler. Gjelder kontroll og revisjonssammenligning.
+- Standardfilteret viser kun påviste avvik; betingede kontroller er fortsatt tilgjengelige og telles separat per objekt og krav.
+- Versjonerte modulreferanser gjør at ny kode lastes ved oppdatering.
 
 ## Publisering på GitHub Pages
 

@@ -1,2 +1,2 @@
-import {parseIFC} from './engine.js';
+import {parseIFC} from './engine.js?v=0.3';
 self.onmessage=async({data:{file,geometry}})=>{try{const bytes=await file.arrayBuffer();let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{text=new TextDecoder('windows-1252').decode(bytes);}const r=parseIFC(text,{geometry,progress:text=>self.postMessage({kind:'progress',text})});self.postMessage({kind:'done',data:r},r.previews.map(x=>x.edges.buffer));}catch(e){self.postMessage({kind:'error',text:String(e?.message||e)});}};
