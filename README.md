@@ -1,13 +1,10 @@
-# E102 Kontrollportal – V0.7
+# E102 Kontrollportal – V0.8
 
-Denne versjonen har tydeligere farger i revisjonsvisningen:
+Publiser alle filene i rotmappen til GitHub Pages. Ingen npm eller byggesteg. Importer kravfil og IFC-filer lokalt i nettleseren; ikke legg prosjektdata i repositoryet.
 
-- Grønn = mulig nytt objekt
-- Rød = mulig slettet objekt
-- Oransje = endret geometri
-- Lilla = endrede egenskaper
-- Blå = felles revisjonsdata / metadata
-- Gul = uavklart kobling
-- Grå = ingen påvist endring / kontekst
-
-Brukes som statisk side på GitHub Pages.
+## Revisjonskontroll
+- Klikk fargeknappene for å kombinere kategorier. Velg Skjul øvrige objekter for å isolere dem. Antall per kategori kan overlappe. Prioritet i trådvisning: mulig nytt/slettet, geometri, plassering, egenskaper, felles metadata, uavklart, uendret. Valgt objekt vises hvitt.
+- Oransje: forskjell i støttede geometriske punkter. Turkis: samsvarende punktgeometri med påvist forskyvning eller rotasjon. Lilla: objektspesifikke egenskaper. Blå: felles/revisjonsdata og tekniske egenskaper. Grønn/rød: mulige nye/slettede objekter. Gul: uavklart. Grå: ingen påvist endring/kontekst.
+- Geometrikontroll: sammenligner alle unike punkter fra støttede fasettformer (opp til 100 000 per objekt), i lokal og global orientering, med toleranse 0,01 IFC-lengdeenhet. Ikke en komplett IFC-geometrimotor; endret fasettering, endrede lokale akser eller innbakt rotasjon kan gi utslag. Geometri som endres uten endring i punktmengde (f.eks. topologi) kan overses. For endret form rapporteres endret senter separat, uten å fastslå uavhengig flytting. Samme enhet og koordinatsystem forutsettes. Objektkobling uten stabile GlobalID-er er usikker. Trådvisning er fremdeles forenklet.
+- Velg objekt i listen for før/etter-verdier, lokale dimensjoner, senterkoordinater og eventuell beregnet forskyvning/rotasjon. Lengdeverdier i IFC-lengdeenheter. CSV inneholder geometridetaljer og egenskapsendringer.
+- Test: 6 syntetiske geometriprøver bestått; 55 objektpar i de to faktiske skiltmodellene, 15 med endrede geometriske punkter og 13 med endret plassering. 41 med objektspesifikke egenskapsendringer (overlapper). 2 gamle/2 nye uavklarte og 1 mulig nytt. JavaScript-syntaks kontrollert. Nettlesertest blokkert av miljøets policy; ikke verifisert på GitHub Pages. Store kabelmodeller ikke ytelsestestet på nytt.
