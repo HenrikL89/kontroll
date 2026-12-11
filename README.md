@@ -1,4 +1,4 @@
-# E102 Kontrollportal – V0.11
+# E102 Kontrollportal – V0.12
 
 Publiser alle filene i rotmappen til GitHub Pages. Ingen npm eller byggesteg. Importer kravfil og IFC-filer lokalt i nettleseren; ikke legg prosjektdata i repositoryet.
 
@@ -20,3 +20,10 @@ Publiser alle filene i rotmappen til GitHub Pages. Ingen npm eller byggesteg. Im
 - IFC-kontrollmotor og fargefiltre er uendret.
 
 Test V0.11: fem simulerte navigasjonsprøver og syntakskontroll bestått. Nettleserens policy blokkerte lokal URL (ERR_BLOCKED_BY_ADMINISTRATOR), derfor ingen full visuell test.
+
+## V0.12 – Egenskaper for valgt objekt
+- Velg objekt i revisjonslisten. Egen seksjon med alle innleste IFC-egenskaper (unntatt NVDB), gruppert etter egenskapsgruppe, med søk og åpne/lukke grupper.
+- Mulig nytt/slettet og ensidige uavklarte objekter viser kun tilgjengelig revisjon; sammenkoblede objekter viser begge revisjoner. Påviste endringer markeres i før/etter-kolonnene. Tomme/manglende/ikke støttede verdier skilles.
+- Omfatter egenskaper som dagens IFC-leser støtter, ikke alle mulige IFC-relasjoner eller mengdesett. Geometrikontroll, objektmatching og egenskapskrav uendret.
+
+Test V0.12: faktiske skiltmodeller: mulig nytt objekt #185897, 41 egenskaper uten NVDB. Kontroll av ensidig visning, sammenkoblede objekter med endringsmarkering, tomme verdier, 0/false og NVDB bestått. JavaScript-syntaks kontrollert. Lokal nettlesertest blokkert (ERR_BLOCKED_BY_ADMINISTRATOR).

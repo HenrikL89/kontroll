@@ -83,3 +83,11 @@ export function compare(oldList,newList,tol=.01,{matchDistance=.5}={}){const old
  const matched=rows.length,counts=new Map();for(const r of rows)for(const c of r.changes)counts.set(c.signature,(counts.get(c.signature)||0)+1);for(const r of rows){for(const c of r.changes)if(c.kind==='Objektspesifikk'&&matched>=2&&counts.get(c.signature)===matched)c.kind='Felles modellendring';r.prop=r.changes.some(c=>c.kind==='Objektspesifikk');r.common=r.changes.some(c=>c.kind!=='Objektspesifikk');r.status=r.shapeChanged?'Endret geometri':r.placementChanged?'Endret plassering':r.prop?'Endrede egenskaper':r.geometryUnknown?'Geometri uavklart':r.common?'Kun felles/revisjonsdata':'Ingen påvist endring';}
  // New/removed IDs without reliable correspondence remain candidates, not confirmed physical changes.
  const remainingOld=[...old],remainingNew=[...next];for(const o of remainingOld)rows.push({old:o.id,oldGuid:o.guid,guid:o.guid,name:o.name||o.type,method:'Ingen sikker kobling',status:remainingNew.some(n=>objectClass(n)===objectClass(o))?'Uavklart – gammel':'Mulig slettet',changes:[],geom:false});for(const n of remainingNew)rows.push({next:n.id,newGuid:n.guid,guid:n.guid,name:n.name||n.type,method:'Ingen sikker kobling',status:remainingOld.some(o=>objectClass(o)===objectClass(n))?'Uavklart – ny':'Mulig nytt',changes:[],geom:false});return rows;}
+
+// V0.12: full property inventory for one-sided and paired revision rows.
+export function objectPropertyRows(oldObject,newObject,changeList=[]){
+ const a=oldObject?propMap(oldObject):new Map(), b=newObject?propMap(newObject):new Map();
+ const changed=new Map(changeList.map(c=>[c.key,c.kind]));
+ const fmt=v=>v?.unsupported?'Ikke støttet IFC-egenskapstype':v===null||v===undefined||(typeof v==='string'&&!v.trim())||Array.isArray(v)&&!v.length?'(Tom verdi)':Array.isArray(v)?v.map(x=>displayValue(x)).join(' | '):displayValue(v);
+ return [...new Set([...a.keys(),...b.keys()])].map(key=>{const x=a.get(key),y=b.get(key),q=y||x;return {group:q.group,property:q.property,before:x?x.values.map(fmt).join(' | '):null,after:y?y.values.map(fmt).join(' | '):null,changed:!!(oldObject&&newObject&&changed.has(key)),kind:changed.get(key)||''};}).sort((x,y)=>x.group.localeCompare(y.group,'nb',{numeric:true})||x.property.localeCompare(y.property,'nb',{numeric:true}));
+}
